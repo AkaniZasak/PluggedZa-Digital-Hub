@@ -1,234 +1,72 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="PluggedZa Digital Hub — practical digital support, creative services and connected solutions.">
-  <meta name="theme-color" content="#090909">
-  <title>PluggedZa Digital Hub | Your Digital World, Connected</title>
-  <style>
-    :root {
-      --black: #090909;
-      --ink: #171717;
-      --muted: #707070;
-      --line: #e8e8e8;
-      --paper: #fff;
-      --soft: #f5f5f5;
-      --max: 1160px;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      color: var(--ink);
-      background: var(--paper);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.55;
-    }
-    a { color: inherit; text-decoration: none; }
-    .wrap { width: min(var(--max), calc(100% - 44px)); margin: 0 auto; }
-    .topbar {
-      background: var(--black); color: #fff; font-size: 12px;
-      letter-spacing: .13em; text-transform: uppercase; text-align: center;
-      padding: 9px 16px;
-    }
-    header {
-      background: #fff; border-bottom: 1px solid var(--line);
-      position: sticky; top: 0; z-index: 10;
-    }
-    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { font-size: 21px; font-weight: 900; letter-spacing: -.07em; line-height: 1; }
-    .brand span { display: block; font-size: 9px; letter-spacing: .28em; margin-top: 7px; font-weight: 700; }
-    .navlinks { display: flex; align-items: center; gap: 28px; font-size: 13px; font-weight: 650; }
-    .navlinks a:hover { opacity: .55; }
-    .nav-cta, .button {
-      display: inline-flex; justify-content: center; align-items: center;
-      background: var(--black); color: #fff; padding: 13px 19px;
-      border: 1px solid var(--black); font-size: 12px; font-weight: 750;
-      letter-spacing: .07em; text-transform: uppercase; transition: .2s ease;
-    }
-    .nav-cta:hover, .button:hover { background: #fff; color: var(--black); }
-    .menu-button { display: none; border: 1px solid var(--line); background: white; padding: 9px 12px; font-weight: 700; }
-    .hero { background: var(--black); color: #fff; overflow: hidden; position: relative; }
-    .hero:after {
-      content: "PZ"; position: absolute; right: max(3vw, calc((100vw - var(--max))/2));
-      top: 30px; font-size: clamp(180px, 29vw, 390px); font-weight: 950;
-      line-height: .9; letter-spacing: -.12em; color: rgba(255,255,255,.045);
-      pointer-events: none;
-    }
-    .hero-inner { position: relative; z-index: 1; padding: 100px 0 92px; max-width: 820px; }
-    .eyebrow { font-size: 11px; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; }
-    .eyebrow:before { content: ""; display: inline-block; width: 26px; height: 2px; background: currentColor; vertical-align: middle; margin: 0 12px 3px 0; }
-    h1 { font-size: clamp(48px, 8vw, 92px); line-height: .98; letter-spacing: -.075em; margin: 24px 0; font-weight: 900; max-width: 850px; }
-    h1 em { font-style: normal; color: #a8a8a8; }
-    .hero-copy { color: #c6c6c6; max-width: 520px; font-size: 17px; margin: 0 0 32px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-    .button.light { background: #fff; color: #090909; border-color: #fff; }
-    .button.light:hover { background: transparent; color: #fff; }
-    .text-link { display: inline-flex; align-items: center; gap: 9px; font-size: 12px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
-    .text-link:after { content: "↗"; font-size: 17px; }
-    .hero-note { border-top: 1px solid #343434; margin-top: 70px; padding-top: 18px; display: flex; gap: 32px; flex-wrap: wrap; color: #aaa; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; }
-    section { padding: 88px 0; }
-    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 28px; margin-bottom: 38px; }
-    .kicker { color: var(--muted); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; font-weight: 800; }
-    h2 { margin: 10px 0 0; font-size: clamp(34px, 5vw, 55px); line-height: 1.02; letter-spacing: -.065em; }
-    .section-intro { max-width: 390px; color: var(--muted); font-size: 14px; margin: 0; }
-    .services { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
-    .service { min-height: 245px; padding: 28px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); display: flex; flex-direction: column; }
-    .service-number { color: #999; font-size: 11px; letter-spacing: .12em; }
-    .service h3 { font-size: 22px; letter-spacing: -.04em; margin: 42px 0 9px; }
-    .service p { margin: 0; color: var(--muted); font-size: 13px; max-width: 290px; }
-    .service:hover { background: var(--soft); }
-    .about { background: var(--soft); }
-    .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 70px; align-items: center; }
-    .about-mark { min-height: 350px; background: var(--black); color: #fff; display: flex; flex-direction: column; justify-content: space-between; padding: 30px; }
-    .about-mark strong { font-size: clamp(80px, 14vw, 170px); letter-spacing: -.12em; line-height: .8; }
-    .about-mark span { font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: #aaa; }
-    .about-copy p { color: var(--muted); font-size: 15px; max-width: 520px; }
-    .about-copy .button { margin-top: 18px; }
-    .process { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 40px; }
-    .step { border-top: 2px solid var(--black); padding-top: 18px; }
-    .step b { font-size: 11px; letter-spacing: .12em; }
-    .step h3 { font-size: 19px; margin: 16px 0 7px; }
-    .step p { font-size: 13px; color: var(--muted); margin: 0; }
-    .contact { background: var(--black); color: #fff; }
-    .contact-grid { display: flex; justify-content: space-between; align-items: end; gap: 40px; }
-    .contact h2 { max-width: 650px; }
-    .contact p { color: #aaa; max-width: 470px; font-size: 14px; }
-    .contact .button { background: #fff; color: #090909; border-color: #fff; white-space: nowrap; }
-    .contact .button:hover { background: transparent; color: #fff; }
-    footer { background: #050505; color: #aaa; border-top: 1px solid #292929; padding: 24px 0; font-size: 11px; }
-    .footer-inner { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
-    .footer-brand { color: #fff; font-weight: 850; letter-spacing: -.04em; }
-    @media (max-width: 760px) {
-      .wrap { width: min(var(--max), calc(100% - 32px)); }
-      .nav { min-height: 68px; }
-      .menu-button { display: block; }
-      .navlinks { display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 18px 22px 22px; background: white; border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 17px; }
-      .navlinks.open { display: flex; }
-      .nav-cta { text-align: center; }
-      .hero-inner { padding: 76px 0 65px; }
-      .hero-note { margin-top: 48px; gap: 13px 22px; }
-      section { padding: 66px 0; }
-      .section-head { display: block; }
-      .section-intro { margin-top: 18px; }
-      .services { grid-template-columns: 1fr; }
-      .service { min-height: 190px; }
-      .service h3 { margin-top: 28px; }
-      .about-grid { grid-template-columns: 1fr; gap: 34px; }
-      .about-mark { min-height: 250px; }
-      .process { grid-template-columns: 1fr; gap: 25px; }
-      .contact-grid { display: block; }
-      .contact .button { margin-top: 12px; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="PluggedZa Digital Hub — creative digital support and practical solutions.">
+<title>PluggedZa Digital Hub — Your Digital World, Connected</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--black:#080808;--white:#fff;--paper:#f5f5f3;--muted:#aaa;--line:#e3e3e0;--max:1180px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--black);font-family:"DM Sans",Arial,sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}
+.announcement{text-align:center;padding:10px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#555;border-bottom:1px solid #eee}
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid #eee}
+nav{height:78px;display:flex;align-items:center;justify-content:space-between}.logo{font:800 21px Manrope,sans-serif;letter-spacing:-1.5px}.logo small{display:block;font:700 8px "DM Sans";letter-spacing:3px;margin-top:5px}
+.links{display:flex;align-items:center;gap:32px;font-size:12px;font-weight:700}.links>a:not(.navbtn){color:#555}.navbtn,.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:15px 20px;background:#080808;color:white;border:1px solid #080808;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;transition:.2s}.navbtn:hover,.btn:hover{background:white;color:#080808}.menu{display:none;padding:10px 13px;background:white;border:1px solid #ddd;font-weight:700}
+.hero{background:#080808;color:white;min-height:680px;display:flex;align-items:center;position:relative;overflow:hidden}.hero:before,.hero:after{content:"";position:absolute;border:1px solid #ffffff13;border-radius:50%;right:-180px;top:-260px;width:760px;height:760px}.hero:after{right:-80px;top:-160px;width:560px;height:560px}
+.hero .wrap{position:relative;z-index:1}.hero-content{padding:95px 0 75px;max-width:850px}.eyebrow,.label{font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}.eyebrow{color:#bbb}.eyebrow:before{content:"";display:inline-block;width:28px;height:1px;background:currentColor;vertical-align:middle;margin:0 12px 3px 0}
+h1,h2,h3,p{margin-top:0}h1{font:800 clamp(54px,9vw,106px)/.98 Manrope,sans-serif;letter-spacing:-.085em;margin:28px 0}h1 span{color:#858585}.hero-copy{color:#bbb;max-width:520px;font-size:16px;line-height:1.8;margin-bottom:32px}.actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap}.btn.white{background:white;color:#080808;border-color:white}.btn.white:hover{background:transparent;color:white}.plain{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid #777;padding-bottom:7px}.hero-foot{display:flex;gap:28px;flex-wrap:wrap;border-top:1px solid #ffffff2b;margin-top:82px;padding-top:18px;color:#888;font-size:9px;letter-spacing:.17em;text-transform:uppercase}.watermark{position:absolute;right:5%;bottom:5%;font:800 clamp(120px,22vw,260px)/.8 Manrope;color:#ffffff0b;letter-spacing:-.13em}
+section{padding:96px 0}.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:end}.label{color:#777}.label+h2,h2{font:800 clamp(38px,5vw,62px)/1.04 Manrope,sans-serif;letter-spacing:-.07em;margin:14px 0 0}.intro p,.section-top p{font-size:14px;line-height:1.9;color:#666;margin:0;max-width:480px}.rule{height:1px;background:var(--line);margin-top:55px}
+.services{background:var(--paper)}.section-top{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:42px}.section-top p{max-width:370px}.service-grid{display:grid;grid-template-columns:repeat(3,1fr);border-left:1px solid #ddd;border-top:1px solid #ddd}.service{padding:26px;min-height:240px;border-right:1px solid #ddd;border-bottom:1px solid #ddd;transition:background .2s}.service:hover{background:white}.num{font-size:10px;color:#888;letter-spacing:.14em}.symbol{font-size:24px;margin:34px 0 12px}.service h3,.step h3{font:700 20px Manrope,sans-serif;letter-spacing:-.04em;margin:0 0 8px}.service p,.step p{font-size:12px;line-height:1.8;color:#777;margin:0;max-width:300px}
+.statement{background:#080808;color:white}.statement-grid{display:grid;grid-template-columns:.7fr 1.3fr;gap:55px}.mark{font:800 clamp(90px,14vw,160px)/.8 Manrope;color:#333;letter-spacing:-.13em}.statement p{max-width:570px;color:#aaa;font-size:14px;line-height:1.9;margin:25px 0 0}
+.steps .step-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:45px}.step{border-top:1px solid #111;padding-top:18px}.step span{font-size:10px;color:#888;letter-spacing:.15em}.step h3{margin:20px 0 8px}
+.contact{background:#f0f0ee}.contact-inner{display:flex;align-items:end;justify-content:space-between;gap:35px}.contact p{font-size:14px;line-height:1.8;color:#666;max-width:430px;margin:18px 0 0}.contact .btn{white-space:nowrap}
+footer{background:#080808;color:#aaa;padding:26px 0}.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:10px;letter-spacing:.1em;text-transform:uppercase}.foot strong{color:white;font:800 12px Manrope}
+@media(max-width:760px){.wrap{width:calc(100% - 36px)}nav{height:70px}.menu{display:block}.links{display:none;position:absolute;top:70px;left:0;right:0;padding:22px;background:white;border-bottom:1px solid #eee;flex-direction:column;align-items:stretch;gap:20px}.links.open{display:flex}.navbtn{text-align:center}.hero{min-height:640px}.hero-content{padding:78px 0 55px}.hero-foot{margin-top:60px;gap:14px 22px}.watermark{right:2%;bottom:4%}section{padding:72px 0}.intro-grid,.statement-grid{grid-template-columns:1fr;gap:25px}.section-top{display:block}.section-top p{margin-top:16px}.service-grid{grid-template-columns:1fr}.service{min-height:195px;padding:23px}.symbol{margin:25px 0 12px}.steps .step-grid{grid-template-columns:1fr;gap:26px}.contact-inner{display:block}.contact .btn{margin-top:26px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+</style>
 </head>
 <body>
-  <div class="topbar">Digital support • Creative thinking • Connected solutions</div>
-  <header>
-    <div class="wrap nav">
-      <a class="brand" href="#home" aria-label="PluggedZa Digital Hub home">PLUGGEDZA<span>DIGITAL HUB</span></a>
-      <button class="menu-button" id="menuButton" aria-expanded="false" aria-controls="navlinks">MENU</button>
-      <nav class="navlinks" id="navlinks">
-        <a href="#services">Services</a>
-        <a href="#about">About</a>
-        <a href="#how">How it works</a>
-        <a class="nav-cta" href="#contact">Get in touch ↗</a>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero" id="home">
-      <div class="wrap">
-        <div class="hero-inner">
-          <div class="eyebrow">Welcome to PluggedZa Digital Hub</div>
-          <h1>YOUR DIGITAL WORLD.<br><em>CONNECTED.</em></h1>
-          <p class="hero-copy">Practical digital support and creative solutions for people, students, job seekers and businesses. Let's make your next move easier.</p>
-          <div class="hero-actions">
-            <a class="button light" href="#services">Explore what we do</a>
-            <a class="text-link" href="#contact">Start a conversation</a>
-          </div>
-          <div class="hero-note">
-            <span>01 / Digital support</span>
-            <span>02 / Creative solutions</span>
-            <span>03 / Business connection</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="services">
-      <div class="wrap">
-        <div class="section-head">
-          <div><div class="kicker">What we can help with</div><h2>Digital made<br>more accessible.</h2></div>
-          <p class="section-intro">A growing digital hub built around useful support, clear communication and solutions that help you move forward.</p>
-        </div>
-        <div class="services">
-          <article class="service"><div class="service-number">01 / DIGITAL SUPPORT</div><h3>Everyday digital help</h3><p>Practical assistance with online tasks, digital tools and getting things done more confidently.</p></article>
-          <article class="service"><div class="service-number">02 / CREATIVE</div><h3>Design & promotion</h3><p>Clean promotional material and digital content to help ideas, services and brands stand out.</p></article>
-          <article class="service"><div class="service-number">03 / CAREER & STUDY</div><h3>Student & job-seeker support</h3><p>Digital assistance for people preparing applications, presenting their skills and taking their next step.</p></article>
-          <article class="service"><div class="service-number">04 / BUSINESS</div><h3>Small-business support</h3><p>Useful digital help for businesses looking to communicate clearly and build an online presence.</p></article>
-          <article class="service"><div class="service-number">05 / TECHNOLOGY</div><h3>Tools & technology</h3><p>Explore practical ways to use modern digital tools and technology in everyday work.</p></article>
-          <article class="service"><div class="service-number">06 / YOUR IDEA</div><h3>Let's discuss your needs</h3><p>Have a specific digital task in mind? Get in touch and let's see how we can help.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="about" id="about">
-      <div class="wrap about-grid">
-        <div class="about-mark"><span>Independent thinking. Digital solutions.</span><strong>PZ.</strong><span>PluggedZa Digital Hub</span></div>
-        <div class="about-copy">
-          <div class="kicker">A hub for forward thinkers</div>
-          <h2>Stay curious.<br>Stay connected.</h2>
-          <p>PluggedZa Digital Hub is about making digital services feel clear, approachable and useful. Whether you're building a business, working on your next opportunity or simply need a hand with a digital task, we're here to help you take the next step.</p>
-          <a class="button" href="#contact">Connect with us</a>
-        </div>
-      </div>
-    </section>
-
-    <section id="how">
-      <div class="wrap">
-        <div class="kicker">Simple from the start</div>
-        <h2>How it works.</h2>
-        <div class="process">
-          <div class="step"><b>01 / TELL US</b><h3>Share what you need</h3><p>Send a message and explain the task, idea or support you're looking for.</p></div>
-          <div class="step"><b>02 / PLAN</b><h3>We discuss the details</h3><p>We'll clarify what's needed, the next steps and whether we can assist.</p></div>
-          <div class="step"><b>03 / MOVE</b><h3>Let's get it done</h3><p>Once everything is agreed, we can get moving on the work.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="contact" id="contact">
-      <div class="wrap contact-grid">
-        <div>
-          <div class="eyebrow">Your next move starts here</div>
-          <h2>Got something<br>in mind?</h2>
-          <p>Tell us what you need. Let's connect and explore a practical way forward.</p>
-        </div>
-        <a class="button" href="https://wa.me/27796302241" target="_blank" rel="noopener">Chat on WhatsApp ↗</a>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap footer-inner">
-      <div><span class="footer-brand">PLUGGEDZA DIGITAL HUB</span> <span>© <span id="year"></span></span></div>
-      <div>YOUR DIGITAL WORLD. CONNECTED.</div>
-    </div>
-  </footer>
-  <script>
-    const menuButton = document.getElementById('menuButton');
-    const navlinks = document.getElementById('navlinks');
-    menuButton.addEventListener('click', () => {
-      const isOpen = navlinks.classList.toggle('open');
-      menuButton.setAttribute('aria-expanded', String(isOpen));
-    });
-    navlinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-      navlinks.classList.remove('open');
-      menuButton.setAttribute('aria-expanded', 'false');
-    }));
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
-</body>
-</html>
+<div class="announcement">Independent thinking · Digital solutions · Creative support</div>
+<header><div class="wrap"><nav>
+<a class="logo" href="#home">PLUGGEDZA<small>DIGITAL HUB</small></a>
+<button class="menu" id="menu" aria-expanded="false" aria-controls="links">MENU</button>
+<div class="links" id="links"><a href="#services">Services</a><a href="#about">Our approach</a><a href="#process">How it works</a><a class="navbtn" href="#contact">Let's connect ↗</a></div>
+</nav></div></header>
+<main>
+<section class="hero" id="home"><div class="wrap"><div class="hero-content">
+<div class="eyebrow">Welcome to PluggedZa Digital Hub</div>
+<h1>YOUR DIGITAL<br>WORLD, <span>CONNECTED.</span></h1>
+<p class="hero-copy">Creative thinking. Practical digital support. Smart solutions for people, students, job seekers and growing businesses.</p>
+<div class="actions"><a class="btn white" href="#services">Explore our services ↗</a><a class="plain" href="#about">Discover the hub</a></div>
+<div class="hero-foot"><span>Digital support</span><span>Creative solutions</span><span>Built to move you forward</span></div>
+</div></div><div class="watermark" aria-hidden="true">PZ.</div></section>
+<section id="about"><div class="wrap"><div class="intro-grid"><div><div class="label">A hub for what comes next</div><h2>Make your next<br>move digital.</h2></div><p>PluggedZa Digital Hub brings useful digital services and creative support together in one place. We believe technology should feel accessible, communication should be clear, and good ideas deserve room to grow.</p></div><div class="rule"></div></div></section>
+<section class="services" id="services"><div class="wrap">
+<div class="section-top"><div><div class="label">What we can help with</div><h2>Simple solutions.<br>Real possibilities.</h2></div><p>Explore our areas of focus. Have a different digital task in mind? Get in touch and let's talk about it.</p></div>
+<div class="service-grid">
+<article class="service"><div class="num">01 / DIGITAL SUPPORT</div><div class="symbol">⌘</div><h3>Everyday digital help</h3><p>Practical assistance with online tasks, digital tools and everyday technology.</p></article>
+<article class="service"><div class="num">02 / CREATIVE</div><div class="symbol">✳</div><h3>Design & promotion</h3><p>Clean promotional designs and digital content to help your message stand out.</p></article>
+<article class="service"><div class="num">03 / CAREER & STUDY</div><div class="symbol">↗</div><h3>Student & job-seeker support</h3><p>Digital assistance to help you prepare, present your skills and take your next step.</p></article>
+<article class="service"><div class="num">04 / BUSINESS</div><div class="symbol">▤</div><h3>Small-business support</h3><p>Useful digital solutions to help businesses communicate and build their presence.</p></article>
+<article class="service"><div class="num">05 / TECHNOLOGY</div><div class="symbol">◎</div><h3>Tools & technology</h3><p>Explore practical ways to use modern digital tools in your work and daily life.</p></article>
+<article class="service"><div class="num">06 / COLLABORATE</div><div class="symbol">＋</div><h3>Bring us your idea</h3><p>Tell us what you're working on and let's see whether we can help make it happen.</p></article>
+</div></div></section>
+<section class="statement"><div class="wrap statement-grid"><div class="mark">PZ.</div><div><div class="eyebrow">The PluggedZa approach</div><h2>Stay curious.<br>Think bigger. Stay connected.</h2><p>Our goal is to make digital support approachable and useful. Whether you're exploring an idea, growing a small business or looking for help with a task, we're here to make the next step feel simpler.</p></div></div></section>
+<section class="steps" id="process"><div class="wrap"><div class="label">Clear, simple, collaborative</div><h2>How it works.</h2><div class="step-grid">
+<div class="step"><span>01 / CONNECT</span><h3>Tell us what you need</h3><p>Send a message and explain the task, idea or support you're looking for.</p></div>
+<div class="step"><span>02 / CLARIFY</span><h3>Let's plan the next step</h3><p>We'll discuss the details, what is possible and how we can approach the work.</p></div>
+<div class="step"><span>03 / GET MOVING</span><h3>Make it happen</h3><p>Once we've agreed on the details, we can get started on the work.</p></div>
+</div></div></section>
+<section class="contact" id="contact"><div class="wrap contact-inner"><div><div class="label">Let's make something happen</div><h2>Have an idea?<br>We're one message away.</h2><p>Tell us what you're looking for. Let's connect, talk through the details and find a practical way forward.</p></div><a class="btn" href="https://wa.me/27796302241" target="_blank" rel="noopener">Chat on WhatsApp ↗</a></div></section>
+</main>
+<footer><div class="wrap foot"><div><strong>PLUGGEDZA DIGITAL HUB</strong> &nbsp; © <span id="year"></span></div><div>YOUR DIGITAL WORLD. CONNECTED.</div></div></footer>
+<script>
+const menu=document.getElementById('menu'),links=document.getElementById('links');
+menu.addEventListener('click',()=>{const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.setAttribute('aria-expanded','false');}));
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body></html>
